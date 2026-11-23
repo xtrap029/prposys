@@ -433,7 +433,7 @@
                                     @endforeach
                                 </select>
                             </td>
-                            <td><input type="text" class="form-control" name="description[]" value="{{ $transaction->transaction_description[0]->description }}" required></td>
+                            <td><input type="text" class="form-control" name="description[]" value="{{ optional($transaction->transaction_description->first())->description }}" required></td>
                             <td><input type="text" class="form-control" name="location[]" required></td>
                             <td class="text-center">
                                 <select name="receipt[]" class="form-control">

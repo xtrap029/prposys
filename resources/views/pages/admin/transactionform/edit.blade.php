@@ -463,7 +463,7 @@
                     <tr class="jsReplicate_template_item">
                         <td><input type="number" min="1" step="any" class="form-control jsMath_qty jsMath_trigger" name="qty[]" value="1" required></td>
                         <td><input type="text" class="form-control" name="description[]" required></td>
-                        @if ($transaction->transaction_description[0]->particulars_id)
+                        @if (optional($transaction->transaction_description->first())->particulars_id)
                             <td>
                                 <select name="particulars_id[]" class="form-control" required>
                                     <option value="">- Select -</option>

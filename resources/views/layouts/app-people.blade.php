@@ -77,7 +77,10 @@
                                                 @if (Auth::user()->ua_levels != '' && Auth::user()->ua_levels != null)
                                                     <optgroup label="Switch Level">
                                                         @foreach (explode(',',Auth::user()->ua_levels) as $level)
-                                                            <option value="{{ $level }}">{{ App\UaLevel::where('id', $level)->first()->name }}</option>
+                                                            @php($switch_level = App\UaLevel::find($level))
+                                                            @if ($switch_level)
+                                                                <option value="{{ $level }}">{{ $switch_level->name }}</option>
+                                                            @endif
                                                         @endforeach
                                                     </optgroup>
                                                 @endif
