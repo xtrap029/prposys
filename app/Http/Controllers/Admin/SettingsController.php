@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\PurposeOption;
 use App\Role;
 use App\Settings;
 use App\User;
@@ -16,7 +17,8 @@ class SettingsController extends Controller {
             'settings' => Settings::get(),
             'role_2' => Role::where('id', 2)->first(),
             'role_3' => Role::where('id', 3)->first(),
-            'users' => User::whereNotNull('role_id')->orderBy('name', 'asc')->get()
+            'users' => User::whereNotNull('role_id')->orderBy('name', 'asc')->get(),
+            'purpose_options' => PurposeOption::orderBy('code', 'asc')->get()
         ]);
     }
 
@@ -44,6 +46,10 @@ class SettingsController extends Controller {
             'MAX_TL_FILE' => ['required', 'integer'],
             'MAX_TL_DEPOSIT' => ['required', 'integer'],
             'MAX_VENDOR' => ['required', 'integer'],
+
+            'DEFAULT_PURPOSE_TB' => ['nullable', 'exists:purpose_options,id'],
+            'DEFAULT_PURPOSE_AB' => ['nullable', 'exists:purpose_options,id'],
+            'DEFAULT_PURPOSE_AA' => ['nullable', 'exists:purpose_options,id'],
         ]);
 
         $cc_emails = [];
@@ -67,6 +73,8 @@ class SettingsController extends Controller {
             ])) {
                 $value = $value*1024;
             }
+            // settings.value is not nullable, store blank instead
+            $value = $value ?? '';
             $settings = Settings::where('type', $key)->first();
             $settings->update(['value' => $value]);
         }

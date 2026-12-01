@@ -685,6 +685,22 @@ class TransactionsController extends Controller
             $new_transaction['purpose_option_id'] = $transaction->purpose_option_id;
             $new_transaction['vendor_id'] = $autogen_payee;
             $new_transaction['purpose'] = $transaction->purpose;
+
+            // use the category's default purpose (settings page) when one is set
+            if ($transaction->is_tdsa_bill) {
+                $default_purpose_type = 'DEFAULT_PURPOSE_TB';
+            } else if ($transaction->is_aec_bill) {
+                $default_purpose_type = 'DEFAULT_PURPOSE_AB';
+            } else {
+                $default_purpose_type = 'DEFAULT_PURPOSE_AA';
+            }
+            $default_purpose_id = optional(Settings::where('type', $default_purpose_type)->first())->value;
+            $default_purpose = $default_purpose_id ? PurposeOption::find($default_purpose_id) : null;
+            if ($default_purpose) {
+                $new_transaction['purpose_option_id'] = $default_purpose->id;
+                $new_transaction['purpose'] = $default_purpose->description;
+            }
+
             $new_transaction['class_type_id'] = $transaction->class_type_id;
             $new_transaction['budgeted'] = $transaction->budgeted;
             $new_transaction['cost_control_no'] = $transaction->cost_control_no;

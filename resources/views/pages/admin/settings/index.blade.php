@@ -294,6 +294,65 @@
                                     </div>
                                 </div>
                             @break
+                            @case('DEFAULT_PURPOSE_TB')
+                                <hr>
+                                <div class="form-row mb-3">
+                                    <div class="col-sm-6 col-md-4">
+                                        <label for="">Auto-gen. Default Purpose</label>
+                                        <small class="d-block text-muted">Purpose of the auto-generated transaction. Leave blank to copy from the source transaction.</small>
+                                    </div>
+                                    <div class="col-6 col-sm-3 col-md-4 text-right pr-md-5 align-self-end">
+                                        <label for="">TDSA Bill</label>
+                                    </div>
+                                    <div class="col-6 col-sm-3 col-md-4 align-self-end">
+                                        <select name="DEFAULT_PURPOSE_TB" class="form-control @error('DEFAULT_PURPOSE_TB') is-invalid @enderror">
+                                            <option value="">- Copy from source -</option>
+                                            @foreach ($purpose_options as $option)
+                                                <option value="{{ $option->id }}" {{ $option->id == old('DEFAULT_PURPOSE_TB', $item->value) ? 'selected' : '' }}>{{ $option->code.' - '.$option->name }}</option>
+                                            @endforeach
+                                        </select>
+                                        @include('errors.inline', ['message' => $errors->first('DEFAULT_PURPOSE_TB')])
+                                    </div>
+                                </div>
+                            @break
+                            @case('DEFAULT_PURPOSE_AB')
+                                <div class="form-row mb-3">
+                                    <div class="col-sm-6 col-md-4">
+
+                                    </div>
+                                    <div class="col-6 col-sm-3 col-md-4 text-right pr-md-5 align-self-end">
+                                        <label for="">AEC Bill</label>
+                                    </div>
+                                    <div class="col-6 col-sm-3 col-md-4">
+                                        <select name="DEFAULT_PURPOSE_AB" class="form-control @error('DEFAULT_PURPOSE_AB') is-invalid @enderror">
+                                            <option value="">- Copy from source -</option>
+                                            @foreach ($purpose_options as $option)
+                                                <option value="{{ $option->id }}" {{ $option->id == old('DEFAULT_PURPOSE_AB', $item->value) ? 'selected' : '' }}>{{ $option->code.' - '.$option->name }}</option>
+                                            @endforeach
+                                        </select>
+                                        @include('errors.inline', ['message' => $errors->first('DEFAULT_PURPOSE_AB')])
+                                    </div>
+                                </div>
+                            @break
+                            @case('DEFAULT_PURPOSE_AA')
+                                <div class="form-row mb-3">
+                                    <div class="col-sm-6 col-md-4">
+
+                                    </div>
+                                    <div class="col-6 col-sm-3 col-md-4 text-right pr-md-5 align-self-end">
+                                        <label for="">Affiliate Advances</label>
+                                    </div>
+                                    <div class="col-6 col-sm-3 col-md-4">
+                                        <select name="DEFAULT_PURPOSE_AA" class="form-control @error('DEFAULT_PURPOSE_AA') is-invalid @enderror">
+                                            <option value="">- Copy from source -</option>
+                                            @foreach ($purpose_options as $option)
+                                                <option value="{{ $option->id }}" {{ $option->id == old('DEFAULT_PURPOSE_AA', $item->value) ? 'selected' : '' }}>{{ $option->code.' - '.$option->name }}</option>
+                                            @endforeach
+                                        </select>
+                                        @include('errors.inline', ['message' => $errors->first('DEFAULT_PURPOSE_AA')])
+                                    </div>
+                                </div>
+                            @break
                             @default
                     @endswitch            
                 @endforeach
