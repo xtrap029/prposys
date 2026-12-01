@@ -678,7 +678,7 @@ class TransactionsController extends Controller
             $new_transaction['is_tdsa_payment'] = $transaction->is_tdsa_bill;
             $new_transaction['is_aec_payment'] = $transaction->is_aec_bill;
             $new_transaction['is_aff_advances'] = $transaction->is_aff_advances;
-            $new_transaction['trans_type'] = "po";
+            $new_transaction['trans_type'] = $transaction->is_aff_advances ? "pr" : "po";
             $new_transaction['trans_year'] = $transaction->trans_year;
             $new_transaction['currency'] = $transaction->currency;
             $new_transaction['amount'] = $transaction->amount;

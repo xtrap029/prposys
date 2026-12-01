@@ -1577,7 +1577,7 @@ class TransactionsFormsController extends Controller {
             //     (new NotificationsController)->issued($saved_transaction);
             // }
 
-            if ($transaction->trans_type == "po" && ($transaction->is_tdsa_payment || $transaction->is_aec_payment || $transaction->is_aff_advances) && $transaction->src_transaction_id) {
+            if (($transaction->is_tdsa_payment || $transaction->is_aec_payment || $transaction->is_aff_advances) && $transaction->src_transaction_id) {
                 $src_transaction = Transaction::where('id', $transaction->src_transaction_id)->first();
                 $src_transaction->update([
                     'payor' => $transaction->payor,

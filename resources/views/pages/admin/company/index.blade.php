@@ -25,7 +25,14 @@
                             </form>
                         </th>
                         <th class="text-nowrap text-center">Bill Option</th>
-                        <th class="text-nowrap text-center">Auto-gen. PO SPV</th>
+                        <th class="text-nowrap text-center">
+                            Auto-gen. PR/PO SPV
+                            <i class="align-middle material-icons small text-primary cursor-pointer"
+                                data-toggle="tooltip"
+                                data-placement="top"
+                                data-html="true"
+                                title="Generated when a PR is created under:<br><b>TDSA Bill</b> &rarr; PO<br><b>AEC Bill</b> &rarr; PO<br><b>Affiliate Advances</b> &rarr; PR">help</i>
+                        </th>
                         <th class="text-right"><a href="/company/create">Create</a></th>
                     </tr>
                 </thead>
@@ -93,4 +100,12 @@
             </div>
         </div>
     </section>
+@endsection
+
+@section('script')
+    <script>
+        $(function () {
+            $('[data-toggle="tooltip"]').tooltip()
+        })
+    </script>
 @endsection

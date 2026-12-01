@@ -281,7 +281,7 @@
                                     <option value="{{ $item->id }}">{{ $item->company_name.' - '.$item->name }}</option>
                                 @endforeach
                             </select>
-                            <code>A PO will be automatically generated based on this transaction's information.</code>
+                            <code>A PO (PR for Affiliate Advances) will be automatically generated based on this transaction's information.</code>
                             @include('errors.inline', ['message' => $errors->first('spv_project_id')])
                         </div>
                     </div>
